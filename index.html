@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purple Wave Records · Sello Discográfico</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="main-header">
+    <div class="logo">
+      <span class="logo-icon">🎵</span>
+      <span>Purple Wave Records</span>
+    </div>
+    <nav class="nav">
+      <button data-section="artists" class="nav-btn active">Artistas</button>
+      <button data-section="songs" class="nav-btn">Canciones</button>
+      <button data-section="playlists" class="nav-btn">Playlists</button>
+      <button data-section="videos" class="nav-btn">Videos</button>
+    </nav>
+    <button id="adminToggle" class="admin-btn">⚙️ Admin</button>
+  </header>
+
+  <!-- ===== CONTENIDO ===== -->
+  <main>
+    <section id="section-artists" class="content-section active">
+      <h2>Catálogo de Artistas</h2>
+      <div id="artistsGrid" class="grid"></div>
+      <p id="artistsEmpty" class="empty hidden">Aún no hay artistas. Añádelos desde el panel de admin.</p>
+    </section>
+
+    <section id="section-songs" class="content-section">
+      <h2>Canciones</h2>
+      <div id="songsList" class="list"></div>
+      <p id="songsEmpty" class="empty hidden">Aún no hay canciones.</p>
+    </section>
+
+    <section id="section-playlists" class="content-section">
+      <h2>Playlists</h2>
+      <div id="playlistsGrid" class="grid"></div>
+      <p id="playlistsEmpty" class="empty hidden">Aún no hay playlists.</p>
+    </section>
+
+    <section id="section-videos" class="content-section">
+      <h2>Videos</h2>
+      <div id="videosGrid" class="video-grid"></div>
+      <p id="videosEmpty" class="empty hidden">Aún no hay videos (añade un ID de YouTube a una canción).</p>
+    </section>
+  </main>
+
+  <!-- ===== REPRODUCTOR GLOBAL ===== -->
+  <div class="player-bar">
+    <div class="player-info">
+      <div class="player-title" id="nowPlaying">Sin reproducción</div>
+      <div class="player-subtitle" id="nowPlayingArtist"></div>
+    </div>
+    <audio id="globalAudio" controls preload="none"></audio>
+  </div>
+
+  <!-- ===== PANEL ADMIN ===== -->
+  <div id="adminPanel" class="admin-panel hidden">
+    <div class="admin-content">
+      <div class="admin-header">
+        <h2>Panel de Administración</h2>
+        <button id="closeAdmin" class="close-btn" aria-label="Cerrar">✕</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="adminLogin">
+        <p class="admin-hint">Introduce la contraseña para acceder</p>
+        <input type="password" id="adminPass" placeholder="Contraseña">
+        <button id="loginBtn" class="primary">Entrar</button>
+        <p id="loginError" class="error"></p>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="adminDashboard" class="hidden">
+        <div class="admin-toolbar">
+          <button id="exportBtn" class="export-btn">💾 Exportar data.json</button>
+          <button id="resetBtn" class="reset-btn">🔄 Re-sincronizar del servidor</button>
+        </div>
+        <p class="admin-note">
+          Los cambios se guardan en tu navegador (IndexedDB). Cuando termines, pulsa
+          <strong>Exportar data.json</strong>, reemplaza el archivo en tu repositorio
+          de GitHub y haz commit. Así todos verán los cambios.
+        </p>
+
+        <div class="admin-tabs">
+          <button data-admin="artists" class="admin-tab active">Artistas</button>
+          <button data-admin="songs" class="admin-tab">Canciones</button>
+          <button data-admin="playlists" class="admin-tab">Playlists</button>
+        </div>
+
+        <!-- FORM ARTISTAS -->
+        <div id="admin-artists" class="admin-form active">
+          <h3>Añadir Artista</h3>
+          <input type="text" id="artistName" placeholder="Nombre del artista *">
+          <input type="text" id="artistImage" placeholder="URL de imagen (opcional)">
+          <textarea id="artistBio" placeholder="Biografía breve" rows="3"></textarea>
+          <button id="addArtistBtn" class="primary">Añadir Artista</button>
+          <ul id="adminArtistList" class="admin-list"></ul>
+        </div>
+
+        <!-- FORM CANCIONES -->
+        <div id="admin-songs" class="admin-form">
+          <h3>Añadir Canción</h3>
+          <input type="text" id="songTitle" placeholder="Título *">
+          <select id="songArtist"></select>
+          <input type="text" id="songAudioUrl" placeholder="URL de audio (Telegram, MP3, etc.)">
+          <input type="text" id="songYoutubeId" placeholder="ID de YouTube (ej: dQw4w9WgXcQ)">
+          <button id="addSongBtn" class="primary">Añadir Canción</button>
+          <ul id="adminSongList" class="admin-list"></ul>
+        </div>
+
+        <!-- FORM PLAYLISTS -->
+        <div id="admin-playlists" class="admin-form">
+          <h3>Crear Playlist</h3>
+          <input type="text" id="playlistName" placeholder="Nombre de la playlist *">
+          <p class="small-label">Selecciona canciones:</p>
+          <div id="playlistSongCheckboxes" class="checkbox-list"></div>
+          <button id="addPlaylistBtn" class="primary">Crear Playlist</button>
+          <ul id="adminPlaylistList" class="admin-list"></ul>
+        </div>
+
+        <button id="logoutBtn" class="danger">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

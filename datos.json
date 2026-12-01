@@ -1,0 +1,39 @@
+{
+  "artists": [
+    {
+      "id": "a1",
+      "name": "Neon Dreams",
+      "bio": "Synthwave desde Madrid, luces de neón y sintetizadores analógicos.",
+      "image": "https://picsum.photos/seed/neon/400/300"
+    },
+    {
+      "id": "a2",
+      "name": "Luna Estelar",
+      "bio": "Pop electrónico etéreo con voces cristalinas.",
+      "image": "https://picsum.photos/seed/luna/400/300"
+    }
+  ],
+  "songs": [
+    {
+      "id": "s1",
+      "title": "Midnight Drive",
+      "artistId": "a1",
+      "audioUrl": "https://cdn.pixabay.com/audio/2022/10/25/audio_946bc7b6b2.mp3",
+      "youtubeId": "dQw4w9WgXcQ"
+    },
+    {
+      "id": "s2",
+      "title": "Starlight",
+      "artistId": "a2",
+      "audioUrl": "https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3",
+      "youtubeId": ""
+    }
+  ],
+  "playlists": [
+    {
+      "id": "p1",
+      "name": "Mejores éxitos",
+      "songIds": ["s1", "s2"]
+    }
+  ]
+}
